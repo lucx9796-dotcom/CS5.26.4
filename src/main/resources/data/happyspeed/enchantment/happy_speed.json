@@ -1,0 +1,35 @@
+{
+  "description": {
+    "translate": "enchantment.happyspeed.happy_speed"
+  },
+  "supported_items": "#minecraft:harnesses",
+  "primary_items": "#minecraft:harnesses",
+  "weight": 1,
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 40,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "body"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "happyspeed:happy_speed",
+        "attribute": "minecraft:flying_speed",
+        "operation": "add_multiplied_base",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.2,
+          "per_level_above_first": 0.4
+        }
+      }
+    ]
+  }
+}

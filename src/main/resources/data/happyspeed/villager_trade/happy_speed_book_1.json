@@ -1,0 +1,22 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 40
+  },
+  "additional_wants": {
+    "id": "minecraft:book"
+  },
+  "gives": {
+    "id": "minecraft:enchanted_book",
+    "count": 1,
+    "components": {
+      "minecraft:stored_enchantments": {
+        "happyspeed:happy_speed": 1
+      },
+      "minecraft:rarity": "rare"
+    }
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "xp": 10
+}

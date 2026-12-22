@@ -1,0 +1,34 @@
+{
+  "parent": "imdd:reliquias/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:poisonous_potato"
+    },
+    "title": {
+      "text": "Nem toda batata nasceu para ser frita.",
+      "color": "light_purple"
+    },
+    "description": {
+      "text": "Conquista secreta: item Lendário encontrado.",
+      "color": "dark_purple"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"batata\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "text": "Itens Lendários",
+      "color": "#ffff00"
+    },
+    "description": {
+      "text": "Encontre os itens Lendários.",
+      "color": "gray"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "batata_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"batata\"}"
+            }
+          }
+        ]
+      }
+    },
+    "bota_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"bota\"}"
+            }
+          }
+        ]
+      }
+    },
+    "bussola_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"bussola\"}"
+            }
+          }
+        ]
+      }
+    },
+    "capacete_gemeos_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"capacete_gemeos\"}"
+            }
+          }
+        ]
+      }
+    },
+    "dragao_lendario_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"dragao_lendario\"}"
+            }
+          }
+        ]
+      }
+    },
+    "escudo_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"escudo\"}"
+            }
+          }
+        ]
+      }
+    },
+    "espada_cacador_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"espada_cacador\"}"
+            }
+          }
+        ]
+      }
+    },
+    "lampiao_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"lampiao\"}"
+            }
+          }
+        ]
+      }
+    },
+    "pena_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"pena\"}"
+            }
+          }
+        ]
+      }
+    },
+    "picareta_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"picareta\"}"
+            }
+          }
+        ]
+      }
+    },
+    "pocao_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"pocao\"}"
+            }
+          }
+        ]
+      }
+    },
+    "relogio_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"relogio\"}"
+            }
+          }
+        ]
+      }
+    },
+    "tridente_obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"tridente\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "batata_obteve",
+      "bota_obteve",
+      "bussola_obteve",
+      "capacete_gemeos_obteve",
+      "dragao_lendario_obteve",
+      "escudo_obteve",
+      "espada_cacador_obteve",
+      "lampiao_obteve",
+      "pena_obteve",
+      "picareta_obteve",
+      "pocao_obteve",
+      "relogio_obteve",
+      "tridente_obteve"
+    ]
+  ]
+}
