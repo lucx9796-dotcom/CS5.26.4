@@ -140,8 +140,8 @@ public final class ClavaState {
     private static void revokeAdvancements(MinecraftServer s, String uuid) {
         for (String adv : ADVANCEMENTS) {
             try {
-                s.getCommands().getDispatcher().execute("advancement revoke " + uuid + " only " + adv,
-                        s.createCommandSourceStack().withSuppressedOutput());
+                s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                        "advancement revoke " + uuid + " only " + adv);
             } catch (Exception ignored) {}   // jogador offline ou sem a conquista: tratado pelo arquivo
         }
     }

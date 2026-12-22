@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -49,7 +50,7 @@ public final class VanishState {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Map<UUID, String> VANISHED = new LinkedHashMap<>(); // uuid -> nome
     private static final Map<UUID, String> SIGNATURE = new HashMap<>();      // última situação enviada a cada jogador
-    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS);
 
     private VanishState() {}
 

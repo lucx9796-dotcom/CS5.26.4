@@ -175,7 +175,7 @@ public final class StomperVault {
 
     private static void runCommand(MinecraftServer s, String cmd) {
         try {
-            s.getCommands().getDispatcher().execute(cmd, s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), cmd);
         } catch (Exception e) {
             Imdd.LOGGER.warn("Comando falhou ({}): {}", cmd, e.getMessage());
         }

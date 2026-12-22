@@ -121,7 +121,7 @@ public final class SpearRelic {
         MinecraftServer s = level.getServer();
         String cmd = String.format(Locale.ROOT, "playsound %s player @a %.2f %.2f %.2f 1 1", sound, x, y, z);
         try {
-            s.getCommands().getDispatcher().execute(cmd, s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), cmd);
         } catch (Exception e) {
             Imdd.LOGGER.warn("Não consegui tocar o som {}: {}", sound, e.getMessage());
         }

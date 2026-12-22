@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -72,7 +73,7 @@ public final class Estruturas {
     private static final double REACH_SQ = 10.0 * 10.0;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS);
     private static final Holder<MobEffect> SPEED = effect("SPEED", "MOVEMENT_SPEED");
 
     /** Estrutura de uma dupla: cubo de lado 2*radius+1 centrado em (x, y, z). */
@@ -322,7 +323,7 @@ public final class Estruturas {
             MinecraftServer server = level.getServer();
             if (p.isPassenger()) p.stopRiding();
             String cmd = String.format(Locale.ROOT, "execute in %s run tp %s %.1f %.1f %.1f", s.dim, p.getUUID(), tx, ty, tz);
-            server.getCommands().getDispatcher().execute(cmd, server.createCommandSourceStack().withSuppressedOutput());
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), cmd);
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha ao tirar jogador da estrutura", e);
         }

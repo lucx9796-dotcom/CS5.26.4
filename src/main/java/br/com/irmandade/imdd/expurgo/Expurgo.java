@@ -216,7 +216,7 @@ public final class Expurgo {
 
     static void run(MinecraftServer s, String command) {
         try {
-            s.getCommands().getDispatcher().execute(command, s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), command);
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha ao executar comando interno '{}': {}", command, e.getMessage());
         }

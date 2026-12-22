@@ -96,8 +96,8 @@ public final class Cs4Players {
                 + "{\"text\":\" como alvo!\",\"color\":\"green\"}]";
         MinecraftServer s = ((ServerLevel) p.level()).getServer();
         try {
-            s.getCommands().getDispatcher().execute("tellraw " + p.getScoreboardName() + " " + json,
-                    s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                    "tellraw " + p.getScoreboardName() + " " + json);
         } catch (Exception e) {   // sem a cabeça, se o formato não for aceito
             p.sendSystemMessage(TabText.parse("&aVocê selecionou o jogador &f" + target + " &acomo alvo!"));
         }

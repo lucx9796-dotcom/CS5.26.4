@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -53,7 +54,7 @@ public final class DynamicState {
     public static final List<String> ALL = List.of(IMDD, CS4, IMDD1, IMDD2, IMDD4, CS1, CS3, CS5, ESTRUTURAS, LIFESTEAL, EFFECTS, CELESTIAL, HARDCORE, COSMO1, COSMO2, ORIGENS, AURORA1, AURORA2, AURORASMP);
 
     private static final Gson GSON = new Gson();
-    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+    private static final Predicate<CommandSourceStack> OP = Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS);
     /** Separador das dinâmicas juntadas no texto salvo/enviado ao cliente (ex.: "cs4+cs3"). */
     public static final String SEP = "+";
 

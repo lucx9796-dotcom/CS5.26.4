@@ -259,8 +259,8 @@ public final class Cs4Abilities {
                 eye.x, eye.y - 0.2, eye.z, item, dir.x, dir.y, dir.z);
         MinecraftServer s = w.getServer();
         try {
-            s.getCommands().getDispatcher().execute("execute in " + w.dimension().identifier() + " run " + cmd,
-                    s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                    "execute in " + w.dimension().identifier() + " run " + cmd);
         } catch (Exception e) {
             br.com.irmandade.imdd.Imdd.LOGGER.error("Poção Lendária: falha ao lançar: {}", e.getMessage());
         }

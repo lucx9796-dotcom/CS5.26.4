@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -153,7 +152,7 @@ public final class RelicAbilities {
         double ox = p.getX(), oy = p.getY(), oz = p.getZ();
         for (int i = 0; i < 16; i++) {
             double x = ox + (p.getRandom().nextDouble() - 0.5) * 16.0;
-            double y = Mth.clamp(oy + (p.getRandom().nextInt(16) - 8), w.getMinY(), w.getMinY() + w.dimensionType().logicalHeight() - 1);
+            double y = Math.clamp(oy + (p.getRandom().nextInt(16) - 8), w.getMinY(), w.getMinY() + w.dimensionType().logicalHeight() - 1);
             double z = oz + (p.getRandom().nextDouble() - 0.5) * 16.0;
             if (p.isPassenger()) p.stopRiding();
             if (p.randomTeleport(x, y, z, true, s -> !s.getFluidState().isEmpty())) {

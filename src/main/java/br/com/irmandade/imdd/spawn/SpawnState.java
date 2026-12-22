@@ -98,7 +98,7 @@ public final class SpawnState {
             MinecraftServer s = p.level().getServer();
             if (p.isPassenger()) p.stopRiding();
             String cmd = "execute as " + p.getUUID() + " at " + p.getUUID() + " run tp @s 0 ~ 0";
-            s.getCommands().getDispatcher().execute(cmd, s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), cmd);
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha no /spawnold", e);
             p.sendSystemMessage(TabText.parse("&dECS &7» &cNão consegui te teleportar."));
@@ -160,7 +160,7 @@ public final class SpawnState {
             if (p.isPassenger()) p.stopRiding();
             String cmd = String.format(Locale.ROOT, "execute in %s run tp %s %.1f %d %.1f",
                     t.dim(), p.getUUID(), t.pos().getX() + 0.5, t.pos().getY(), t.pos().getZ() + 0.5);
-            s.getCommands().getDispatcher().execute(cmd, s.createCommandSourceStack().withSuppressedOutput());
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), cmd);
             return true;
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha ao teleportar para o spawn", e);
