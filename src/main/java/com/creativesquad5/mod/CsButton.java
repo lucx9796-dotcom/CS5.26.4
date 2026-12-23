@@ -34,6 +34,6 @@ public class CsButton extends Button.Plain {
 
     @Override
     public Component getMessage() {
-        return this.isHoveredOrFocused() ? HOVER : NORMAL;
+        return (this.isHovered() || this.isFocused()) ? HOVER : NORMAL;
     }
 }
